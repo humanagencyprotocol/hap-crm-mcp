@@ -23,7 +23,7 @@ Every write operation is gated through the HAP `customers` profile — your agen
 
 ### With Suveren's gateway
 
-The CRM is available as a built-in integration. Go to **Integrations** in the gateway UI, activate **CRM**, and you're done. No configuration needed.
+The CRM is a built-in connector. Open **Connectors** in the gateway and turn on **CRM**. No configuration needed.
 
 ### Standalone
 
@@ -210,9 +210,8 @@ HAP_DATA_DIR=~/.suveren crm-mcp export > record.json   # contacts, deals, tasks,
 
 This server is gated through the `customers` profile:
 
-- **Bounds** — `contact_create_daily_max`, `contact_modify_daily_max`, `activity_create_daily_max`, `deal_create_daily_max`
-- **Context** — `contact_type` (customer, lead, partner, vendor), `access_level` (read, write)
-- **Paths** — `customers-read` (24h), `customers-write` (8h), `customers-delete` (2h)
+- **Bounds** (`customers@0.12`) — `read_access`, `export_access`, `write_daily_max`, `delete_daily_max`, `setup_daily_max`
+- **Scope** — `contact_type` (customer, lead, partner, vendor): the contact types the agent may create, change or delete. It does not restrict reading.
 
 ---
 
